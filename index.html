@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiador de Fondo Aleatorio</title>
+    <style>
+        body {
+            /* Estilo inicial */
+            transition: background-color 0.5s ease; /* Transición suave para el cambio de color */
+            min-height: 100vh; /* Asegura que el cuerpo ocupe toda la altura */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            box-shadow: 0 4px #0056b3;
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:active {
+            background-color: #004085;
+            box-shadow: 0 2px #002752;
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Pulsa el botón para cambiar el color de fondo</h1>
+
+    <button id="colorButton">Cambiar Color</button>
+
+    <script>
+        // Función para generar un color hexadecimal aleatorio
+        function generarColorAleatorio() {
+            // Genera 6 caracteres hexadecimales (0-F)
+            return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0');
+        }
+
+        // Obtener el elemento del botón
+        const button = document.getElementById('colorButton');
+
+        // Agregar un "event listener" al botón para el clic
+        button.addEventListener('click', () => {
+            // Obtener un color aleatorio
+            const nuevoColor = generarColorAleatorio();
+
+            // Cambiar el color de fondo del body
+            document.body.style.backgroundColor = nuevoColor;
+
+            // Opcional: Mostrar el código de color actual en la consola
+            console.log('Nuevo color de fondo:', nuevoColor);
+        });
+
+        // Establecer un color de fondo inicial al cargar la página
+        document.body.style.backgroundColor = generarColorAleatorio();
+
+    </script>
+
+</body>
+</html>
